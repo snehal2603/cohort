@@ -1,0 +1,38 @@
+
+@font-face {
+    font-family: sneha;
+    src: url('./Headstone\ DEMO.ttf');
+}* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+main{
+    background: linear-gradient(red,black);
+    min-height: 100vh;
+    display:flex;
+    align-items:center;
+    justify-content: space-around;
+
+}
+h1{
+  font-family: sneha;
+  font-weight:300px;
+
+}
+button{
+    font-style: italic;
+    padding: 20px;
+    border: 2px solid black;
+    border-radius: 5px;
+    
+}
+button:active{
+    scale: 0.95;
+    box-shadow: 10px 10px  5px black;
+}

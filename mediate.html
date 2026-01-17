@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindCare 360 — Digital Mental Health Support</title>
+<style>
+:root {
+  --bg-start: #d9f0f7; /* calming light blue */
+  --hero-left: #a8d0e6;
+  --hero-right: #f0f7fa;
+  --card-bg: #ffffff;
+  --primary: #2fa88f;
+  --accent: #2e7d32;
+  --muted: #586063;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(16, 24, 32, 0.08);
+  --focus: 3px solid rgba(47,168,143,0.18);
+  --smooth: 300ms;
+  --breathing-color-start: #a8d0e6;
+  --breathing-color-end: #f0f7fa;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+  background: var(--bg-start);
+  color:#123;
+  line-height:1.45;
+}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+
+header{
+  padding:18px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  position:relative;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.topbar{
+  width:100%; max-width:1150px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--hero-left),var(--hero-right));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;box-shadow:0 6px 18px rgba(13,42,30,0.06);}
+.brand .title{font-weight:900;color:#06323b;letter-spacing:-0.2px;}
+.brand .subtitle{font-size:12px;color:var(--muted);}
+nav[role="navigation"] ul{list-style:none;display:flex;gap:20px;align-items:center;}
+nav a{padding:6px 10px;border-radius:8px;font-weight:600;}
+nav a:hover, nav a:focus{background: rgba(47,168,143,0.08);outline:none;}
+
+.hero {
+  background: linear-gradient(135deg, var(--hero-left), var(--hero-right));
+  padding:64px 18px;
+  color:#06323b;
+  overflow:hidden;
+}
+.hero .wrap{
+  max-width:1150px;
+  margin:0 auto;
+  display:flex;
+  gap:28px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.hero h1{
+  font-size:2.6rem;
+  font-weight:900;
+  line-height:1.1;
+  margin-bottom:12px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.08);
+}
+.hero p{
+  font-size:1.2rem;
+  color:#08323a;
+  opacity:0.95;
+  margin-bottom:20px;
+  max-width:780px;
+  font-weight:600;
+}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{display:inline-block;padding:12px 18px;border-radius:999px;font-weight:700;color:white;background:var(--primary);box-shadow:0 8px 20px rgba(47,168,143,0.12);transition:transform var(--smooth) ease, box-shadow var(--smooth);}
+.btn.ghost{background:transparent;color: #08323a;border:2px solid rgba(8,50,58,0.08);box-shadow:none;}
+.btn.urgent{background:#e94f4f;box-shadow:0 8px 20px rgba(233,79,79,0.12);}
+.btn:hover{transform:translateY(-3px);}
+
+main{max-width:1150px;margin:-36px auto 40px;padding:0 18px 48px;}
+
+/* Mood Check-In Section */
+.mood-checkin {
+  max-width: 700px;
+  margin: 32px auto;
+  padding: 24px 18px;
+  background: #eaf6ff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.mood-checkin h2 {
+  font-size: 1.6rem;
+  color: #06323b;
+  margin-bottom: 18px;
+  font-weight:700;
+}
+.mood-checkin .emojis {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.mood-checkin .emojis button {
+  font-size: 2rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+.mood-checkin .emojis button:hover {
+  transform: scale(1.2);
+}
+.mood-checkin .emojis button:focus {
+  outline: var(--focus);
+}
+.mood-checkin #mood-text {
+  margin-top: 12px;
+  font-size: 1.05rem;
+  color:#08323a;
+  font-weight:600;
+}
+
+/* Services Grid - Flexible rows for more features */
+.services-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:24px;
+  margin-top:32px;
+}
+.service{
+  flex:1 1 22%; /* four in a row, wraps if smaller */
+  background:var(--card-bg);
+  border-radius:var(--radius);
+  padding:26px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(12,34,28,0.03);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:transform var(--smooth),box-shadow var(--smooth);
+  text-align:center;
+}
+.service:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(12,34,28,0.08);}
+.service .icon{
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  display:inline-grid;
+  place-items:center;
+  background:linear-gradient(180deg, rgba(47,168,143,0.08), rgba(47,168,143,0.03));
+  color:var(--accent);
+  font-size:28px;
+  margin-bottom:14px;
+}
+.service h3{margin-bottom:8px;color:var(--accent);}
+.service p{color:var(--muted);font-size:0.95rem;}
+
+/* Breathing Circle */
+.breathing {
+  max-width:400px;
+  margin:48px auto;
+  text-align:center;
+}
+.breathing h2{
+  font-size:1.6rem;
+  color:#06323b;
+  margin-bottom:16px;
+  font-weight:700;
+}
+.breathing-circle{
+  margin:0 auto;
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  background: linear-gradient(135deg, var(--breathing-color-start), var(--breathing-color-end));
+  box-shadow:0 0 20px 5px rgba(168,208,230,0.7);
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100%{transform:scale(1);box-shadow:0 0 20px 5px rgba(168,208,230,0.7);}
+  50%{transform:scale(1.3);box-shadow:0 0 30px 10px rgba(74,144,226,0.5);}
+}
+
+/* Testimonials */
+.testimonials{margin-top:40px;display:flex;gap:24px;flex-wrap:wrap;}
+.testimonial{flex:1 1 48%;background:var(--card-bg);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);}
+.testimonial h4{color:var(--accent);margin-bottom:6px;}
+.testimonial p{color:var(--muted);font-size:0.95rem;}
+
+/* Footer */
+footer{margin-top:34px;padding:26px 18px;text-align:center;color:var(--muted);}
+.footer-links a{margin:0 10px;text-decoration:none;color:var(--muted);font-weight:600;}
+
+/* Responsive */
+@media(max-width:900px){
+  .services-grid{flex-direction:column;align-items:center;}
+  .service{flex:1 1 80%;}
+  .testimonials{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<header role="banner">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">MC</div>
+      <div>
+        <div class="title">MindCare 360</div>
+        <div class="subtitle">Confidential support for students</div>
+      </div>
+    </div>
+    <nav role="navigation">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#services">Features</a></li>
+        <li><a href="#breathing">Breathing</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div style="flex:1 1 520px; min-width:260px;">
+      <h1>Take care of your mind — calm, confidential, supportive.</h1>
+      <p>Accessible mental health support for students with immediate tools, chat assistance, and professional guidance.</p>
+      <div class="cta">
+        <a class="btn urgent" href="#crisis">Need Immediate Help?</a>
+        <a class="btn" href="#register">Get Started</a>
+        <a class="btn ghost" href="#resources">Explore Resources</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mood Check-In -->
+<section class="mood-checkin">
+  <h2>How are you feeling today?</h2>
+  <div class="emojis">
+    <button aria-label="Happy" onclick="showMood('Feeling happy! Keep shining 🌞')">😃</button>
+    <button aria-label="Neutral" onclick="showMood('Feeling okay. Take a moment to breathe 🌿')">😐</button>
+    <button aria-label="Sad" onclick="showMood('Feeling sad. Remember, it’s okay to feel 🌧')">😢</button>
+    <button aria-label="Angry" onclick="showMood('Feeling angry. Try some calming exercises 🔥')">😡</button>
+    <button aria-label="Tired" onclick="showMood('Feeling tired. Take a short rest 💤')">😴</button>
+  </div>
+  <div id="mood-text"></div>
+</section>
+
+<!-- Services / Features -->
+<main id="services">
+  <section class="services-grid">
+    <article class="service">
+      <div class="icon">💬</div>
+      <h3>Chatbot — Instant Support</h3>
+      <p>Talk to our empathetic AI assistant for immediate guidance.</p>
+    </article>
+    <article class="service">
+      <div class="icon">👩‍⚕</div>
+      <h3>Connect to Counselor</h3>
+      <p>Book an anonymous session with certified professionals.</p>
+      <a class="btn" href="form.html" target="_blank">Open Form</a>
+    </article>
+    <article class="service">
+      <div class="icon">📚</div>
+      <h3>Resources & Articles</h3>
+      <p>Explore trusted mental health resources curated for students.</p>
+      <a class="btn" href="./resources.html" target="_blank">view </a>
+    </article>
+    <article class="service">
+      <div class="icon">📝</div>
+      <h3>Registration & Tracking</h3>
+      <p>Create a private profile to monitor progress and access personalized plans.</p>
+    </article>
+    <!-- New features -->
+    <article class="service">
+      <div class="icon">🎮</div>
+      <h3>Stress Relief Tools</h3>
+      <p>Micro-games and exercises to calm your mind quickly.</p>
+    </article>
+    <article class="service">
+      <div class="icon">🧘‍♂</div>
+      <h3>Meditation Guides</h3>
+      <p>Step-by-step audio and video sessions to relax and focus.</p>
+    </article>
+    <article class="service">
+      <div class="icon">📅</div>
+      <h3>Wellness Planner</h3>
+      <p>Track daily habits, moods, and activities to maintain mental health.</p>
+    </article>
+    <article class="service">
+      <div class="icon">💡</div>
+      <h3>Tips & Insights</h3>
+      <p>Daily motivational quotes, mindfulness tips, and expert advice.</p>
+    </article>
+  </section>
+
+  <!-- Breathing Exercise -->
+  <section class="breathing" id="breathing">
+    <h2>Breathing Exercise</h2>
+    <div class="breathing-circle"></div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="testimonial">
+      <h4>Anonymous Student</h4>
+      <p>"This app helped me manage anxiety during exams. Knowing I wasn't alone was huge."</p>
+    </div>
+    <div class="testimonial">
+      <h4>Anonymous Student</h4>
+      <p>"The chat feature is a lifesaver. I could get real support without any wait times."</p>
+    </div>
+    <div class="testimonial">
+      <h4>Anonymous Student</h4>
+      <p>"Being able to access this anytime made it so much easier to seek help."</p>
+    </div>
+    <div class="testimonial">
+      <h4>Anonymous Student</h4>
+      <p>"The micro-games helped me calm down in stressful moments. Truly effective."</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-links">
+    <a href="#about">About</a> | 
+    <a href="#privacy">Privacy Policy</a> | 
+    <a href="#contact">Contact</a>
+  </p>
+  <p>© 2025 MindCare 360</p>
+</footer>
+
+<script>
+function showMood(message){
+  document.getElementById('mood-text').textContent = message;
+}
+</script>
+
+</body>
+</html>

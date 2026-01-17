@@ -1,0 +1,67 @@
+@font-face {
+    font-family: me;
+    src: url(./Rockybilly.ttf);
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height:100%;
+    width: 100%;
+     
+}
+#main{
+    background: radial-gradient(white,rgb(220, 198, 71));
+    height: 100%;
+    width: 100%;
+    padding: 10px;
+   display: flex;
+   gap: 20px;
+   flex-wrap: nowrap;
+   overflow: auto;
+}
+#main::-webkit-scrollbar{
+    background-color: black;
+}
+#main::-webkit-scrollbar-thumb{
+    background-color: white;
+}
+.card{
+    height: 300px;
+    width: 250px;
+    border: 1px solid black;
+    border-radius: 10px;
+    position: relative;   
+}
+.card img{
+    height: 300px;
+    width: 250px;
+    border-radius: 10px;
+    overflow:hidden;
+    object-fit: cover;
+    box-shadow: 5px 5px 10px 2px rgba(0, 0, 0, 0.3);
+    transition :all ease 0.4s;
+}
+.bottom{
+    height: 40%;
+    width: 100%;
+    position: absolute;
+    bottom: -40%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 10px;
+    background: linear-gradient(transparent,black)
+   
+}
+.bottom h3{
+    color: white;
+    font-family: me;
+    font-weight: 700;
+}
+.card:hover .bottom{
+    bottom: 0;
+}

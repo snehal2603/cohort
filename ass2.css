@@ -1,0 +1,46 @@
+@font-face {
+    font-family: my;
+    src: url(./ChettaMoney-Regular.ttf);
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    height:100%;
+    width: 100%;
+}
+.image{
+    background-image:url("./pexels-pok-rie-33563-139975.jpg");
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+    width: 100%;
+     text-align: center;
+    color:rgb(6, 2, 60);
+    font-weight: 800px;
+    font-style: normal;
+}
+h1{
+    margin-left: 15px;
+    margin-bottom: 15px;
+    margin-right: 15px;
+   padding-top: 300px;
+   font-family: my;
+   backface-visibility: hidden;
+}
+button{
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    margin-left: 10px;
+    margin-right: 10px;
+    border-radius: 15px;
+    background-position: center;
+    background: linear-gradient(orange,yellow);
+
+}

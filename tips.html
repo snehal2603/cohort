@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivational Resources</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: url('https://thumbs.dreamstime.com/b/sunshine-photo-young-girl-sitting-seashore-speaking-smartphone-hawaii-sunshine-photo-young-girl-sitting-seashore-122091729.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    p.subtitle {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1e293b;
+      position: relative;
+      z-index: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: max-height 0.4s ease, transform 0.2s ease;
+      max-height: 70px;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h2 {
+      color: #2563eb;
+      margin: 0;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.5rem;
+    }
+
+    .card-content {
+      margin-top: 15px;
+      display: block;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    .card.expanded {
+      max-height: 2000px;
+    }
+
+    .card:not(.expanded) .card-content {
+      opacity: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    audio,
+    iframe {
+      width: 100%;
+      margin: 10px 0;
+      border-radius: 10px;
+    }
+
+    .mood-feedback {
+      text-align: center;
+      margin: 30px auto;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .mood-feedback h2 {
+      margin-bottom: 15px;
+      color: #1e3a8a;
+    }
+
+    .emojis {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      font-size: 2rem;
+    }
+
+    .emojis button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .emojis button:hover {
+      transform: scale(1.3);
+    }
+
+    #mood-text {
+      margin-top: 15px;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌟 Motivational Resources</h1>
+  <p class="subtitle">Click on a section to expand and explore</p>
+
+  <div class="mood-feedback">
+    <h2>How are you feeling today?</h2>
+    <div class="emojis">
+      <button onclick="showMood('Feeling Happy! Keep shining 🌞')">😃</button>
+      <button onclick="showMood('Feeling Okay. Take a moment to breathe 🌿')">😐</button>
+      <button onclick="showMood('Feeling Sad. It’s okay to feel 🌧')">😢</button>
+      <button onclick="showMood('Feeling Angry. Try some calming exercises 🔥')">😡</button>
+      <button onclick="showMood('Feeling Tired. Take a short rest 💤')">😴</button>
+    </div>
+    <div id="mood-text"></div>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="toggleAccordion(this)">
+      <h2>🎧 Motivational Audio Clips</h2>
+      <div class="card-content">
+        <audio controls>
+          <source src="https://archive.org/download/listen-to-this/KEEP%20GRINDING%20%26%20NEVER%20GIVE%20UP%20-%20Best%20Motivational%20Speech%202021.mp3" type="audio/mpeg">
+        </audio>
+        <audio controls>
+          <source src="https://archive.org/download/listen-to-this/WAKE%20UP%20%26%20GRIND%20-%20Best%20Motivational%20Speech.mp3" type="audio/mpeg">
+        </audio>
+        <audio controls>
+          <source src="https://archive.org/download/discipline-is-everything/DISCIPLINE%20IS%20EVERYTHING%20-%20Best%20Motivational%20Speech%202022.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleAccordion(this)">
+      <h2>🎶 Motivational Songs / Videos</h2>
+      <div class="card-content">
+        <p>Main Taiyaar Hoon (Hindi motivational song)</p>
+        <iframe src="https://www.youtube.com/embed/n4QK52sO720" allowfullscreen></iframe>
+
+        <p>Unch Bharari – Marathi Motivational Song</p>
+        <iframe src="https://www.youtube.com/embed/0OKyFkOKO5Y" allowfullscreen></iframe>
+
+        <p>Marathi Gym Motivation Music, 2025</p>
+        <iframe src="https://www.youtube.com/embed/AKUHCVMkdQg" allowfullscreen></iframe>
+
+        <p>TooFaan – Hindi Motivational Song</p>
+        <iframe src="https://www.youtube.com/embed/fmx0qCtmbwg" allowfullscreen></iframe>
+
+        <p>Hindi Motivational Song – Rise & Shine</p>
+        <iframe src="https://www.youtube.com/embed/4mjXJtXqzQE" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleAccordion(this)">
+      <h2>🎤 Motivational Speeches</h2>
+      <div class="card-content">
+        <p>Steve Jobs – Stanford Commencement (English)</p>
+        <iframe src="https://www.youtube.com/embed/UF8uR6Z6KLc" allowfullscreen></iframe>
+
+        <p>J.K. Rowling – Harvard Speech (English)</p>
+        <iframe src="https://www.youtube.com/embed/wHGqp8lz36c" allowfullscreen></iframe>
+
+        <p>Shiv Khera – “Master Success and Achieve More”</p>
+        <iframe src="https://www.youtube.com/embed/OuiP-2AQ8R0" allowfullscreen></iframe>
+
+        <p>Shiv Khera – “Making a Commitment” (TEDx IIFT)</p>
+        <iframe src="https://www.youtube.com/embed/PjQXhoXvln4" allowfullscreen></iframe>
+
+        <p>Marathi motivational speech: “वेळ वाया घालवणाऱ्यांनो | शांततेत बघा”</p>
+        <iframe src="https://www.youtube.com/embed/m-_VeN3cIqY" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleAccordion(selectedCard) {
+      const allCards = document.querySelectorAll('.card');
+      allCards.forEach(card => {
+        if (card === selectedCard) {
+          card.classList.toggle('expanded');
+        } else {
+          card.classList.remove('expanded');
+        }
+      });
+    }
+
+    function showMood(message) {
+      document.getElementById('mood-text').textContent = message;
+    }
+  </script>
+
+</body>
+</html>

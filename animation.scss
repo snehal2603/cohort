@@ -1,0 +1,80 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+html,body{
+    height: 100%;
+    width: 100%;
+    background-color: black;
+}
+@font-face {
+    font-family: mine;
+    src: url(./Headstone\ DEMO.ttf);
+}
+html{
+   font-family: mine;
+    color: aliceblue;
+}
+main{
+    width:100% ;
+    display: flex;
+    flex-direction: column;
+    section{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    .top{
+        width: 100%;
+
+        img{
+            width: 100%;
+        }
+    } 
+    .bottom{
+        border-radius: 5px;
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+        p{
+            gap: 0.7rem;
+            font-weight: 200;
+            width: fit-content;
+            padding: 4px;
+            line-height: 2rem;
+        }
+        h1{
+            gap: 5rem;
+            padding: 2px;
+            font-weight: 4;
+        }
+        button{
+            border: none;
+            border-radius: 0.5rem;
+            padding: 2rem;
+        }
+    }
+}
+}
+@media(min-width:900px){
+     section{
+        flex-direction: row;
+      .top,.bottom{
+        width: 50%;
+      }  
+      .bottom{
+        justify-content: space-between;
+        padding: 2rem;
+        p{
+            font-size: 3.5rem;
+            width: 60%;
+
+        }
+        h1{
+            font-size: 2rem;
+        }
+      }
+     }
+}

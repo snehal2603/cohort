@@ -1,0 +1,39 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow-x:auto;
+}
+
+/* Piano Container */
+.piano{
+  position:relative;
+  display:flex;
+}
+
+/* White Keys */
+.white{
+  width:40px;
+  height:220px;
+  background:white;
+  border:1px solid #ccc;
+  position:relative;
+}
+
+/* Black Keys */
+.black{
+  width:25px;
+  height:140px;
+  background:black;
+  position:absolute;
+  top:0;
+  z-index:2;
+}

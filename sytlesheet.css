@@ -1,0 +1,71 @@
+@font-face {
+    font-family: calligraphy;
+    src: url("./always\ forever.ttf");
+}
+
+#name {
+    background-color: rgb(1, 1, 36);
+    height: 20%;
+    width: 100%;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+h1{
+    font-family: calligraphy;
+}
+p{
+    font-style: italic;
+}
+#aboutme{
+   height:40%;
+   width: 100%;
+   text-align: center;
+   font-family: 'Times New Roman', Times, serif;
+   background:rgba(245, 245, 245, 0.79);
+   
+}
+#abt{
+  color: black;
+  font-weight: bolder;
+  align-items: flex-end;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+#me{
+    font-size: larger;
+}
+.CONTAINER{
+  background-color: #FFFF;
+
+}
+.education {
+  text-align: center;
+  background-color: lightblue;
+  margin-bottom:100px;
+   /* blue background for section */
+}
+
+.box {
+  background: white;
+  display: inline-block; /* keeps box in center */
+  height:50px;
+  width:200px;
+  border: 1PX SOLID white  ;
+}
+.skiills{
+  background-color: burlywood;
+  color:black;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bolder;
+  text-align: center;
+}
+.joke{
+  background-color: cadetblue;
+}
+.box{
+  background-color: aliceblue;
+  text-align: center;height: 120px;
+  width: 120px;
+}
+
+
